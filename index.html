@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arkhave</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/imgs/logo.png">
+    <link rel="shortcut icon" href="assets/imgs/logo.png"><!--[ FALLBACK ]-->
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/imgs/logo.png">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/index.css">
+    <script src="js/global.js"></script>
+    <script src="js/layout.js"></script>
+</head>
+<body class="bg-pattern">
+    
+    <div id="info-viewer" class="modal-container info-viewer-container">
+
+        <div class="info-viewer-window window-ark">
+            <div class="title-ark title">Informações</div>
+            <div class="content">
+
+                <div class="row">
+                    <div class="label">Título:</div>
+                    <div id="info-viewer-title" class="value">Lorem Ipsum</div>
+                </div>
+
+                <div class="row">
+                    <div class="label">Autor:</div>
+                    <div id="info-viewer-author" class="value">Lorem Ipsum</div>
+                </div>
+
+                <div class="row">
+                    <div class="label">Lançamento:</div>
+                    <div id="info-viewer-release" class="value">01/01/0001</div>
+                </div>
+
+                <div class="row">
+                    <div class="label">Tipo:</div>
+                    <div id="info-viewer-type" class="value">Lorem Ipsum</div>
+                </div>
+
+                <div class="row">
+                    <div class="label">Descrição:</div>
+                    <div id="info-viewer-sinopse" class="value value-max-height">Lorem Ipsum</div>
+                </div>
+
+                <div class="control">
+                    <button class="btn-ark btn-close" onclick="onCloseInfoViewer()">Fechar</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <script>LayoutMenuWriter();</script>
+
+    <div class="content">
+        <div id="history-list" class="history-list no-scroll-ark"></div>
+    </div>
+    
+    <script>
+        const catalogMap = new Map();
+
+        function onStartGame(id)
+        {
+            location.href = `game.html?game=${id}`;
+        }
+
+        function onOpenInfoViewer(id)
+        {
+            const json = catalogMap.get(id);
+           
+            const reftTitle = document.getElementById("info-viewer-title");
+            const refAuthor = document.getElementById("info-viewer-author");
+            const refRelease = document.getElementById("info-viewer-release");
+            const refType = document.getElementById("info-viewer-type");
+            const refSinopse = document.getElementById("info-viewer-sinopse");
+
+            reftTitle.textContent = json.title;
+            refRelease.textContent = json.release;
+            refType.textContent = json.type;
+            refSinopse.textContent = json.sinopse;
+            refAuthor.textContent = json.author;
+
+            const refWindowInfoViewer = document.getElementById("info-viewer");
+            refWindowInfoViewer.style.display = `flex`;
+        }
+
+        function onCloseInfoViewer()
+        {
+            const refWindowInfoViewer = document.getElementById("info-viewer");
+            refWindowInfoViewer.style.display = `none`;
+        }
+
+        (async () => {
+            const url = "./database/index.json";
+            const container = document.getElementById("history-list");
+            if (!container) return;
+
+            const template = `
+                <div class="hist-list-item" metadata-id="#METADATA-ID#">
+                    <div class="title-ark">#TITLE#</div>
+                    <div class="thumb" style="background-image: url('#URL-IMAGE#');"></div>
+                    <div class="controls">
+                        <button type="button" class="btn-ark btn-list-item" data-action="play" onclick="onStartGame('#METADATA-ID#')">Jogar</button>
+                        <button type="button" class="btn-ark btn-list-item" data-action="info" onclick="onOpenInfoViewer('#METADATA-ID#')">Info</button>
+                    </div>
+                </div>
+            `;
+
+            try {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const catalog = await res.json();
+
+                const html = catalog.map((e) => {
+                    catalogMap.set(e.id, e);
+                    return template
+                        .replaceAll("#TITLE#", e.title ?? "")
+                        .replaceAll("#URL-IMAGE#", e.URLImage ?? "")
+                        .replaceAll("#METADATA-ID#", e.id)
+                }).join("");
+
+                container.innerHTML = html;
+            } catch (err) {
+                console.error("Falha ao carregar catálogo:", err);
+            }
+        })();
+    </script>
+
+</body>
+</html>

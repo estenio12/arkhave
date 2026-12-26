@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arkhave</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/imgs/logo.png">
+    <link rel="shortcut icon" href="assets/imgs/logo.png"><!--[ FALLBACK ]-->
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/imgs/logo.png">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/game.css">
+    <script src="js/global.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="arkvm/arkvm.js"></script>
+</head>
+<body class="bg-pattern">
+    
+    <script>LayoutMenuWriter();</script>
+
+    <div class="content">
+
+        <div class="workspace">
+            <div class="title-ark story-title">
+                <span id="story-title-item" class="story-title-item">Sem título</span>
+                <button class="cloase-game" onclick="onCloseGame()"><span>X</span></button>
+            </div>
+
+            <div tabindex="0" id="text-display" class="display"></div>
+            <div id="opt-controls" class="controls"></div>
+            <div id="dock-close-game" class="dock-close-game">
+                <div class="btn-ark btn-ark-content-center" onclick="onClickGotoIndex()">Voltar ao menu principal</div>
+            </div>
+        </div>
+
+    </div>
+        
+    <script>
+
+        const params = new URLSearchParams(window.location.search);
+        const gameId = params.get("game");
+        
+        const vm = new ArkhaveVM();
+        vm.loadProgram(`database/${gameId}.arkhave`);
+
+        function onCloseGame()
+        {
+            popupService.open
+            (
+                "Atenção", 
+                "Qualquer progresso não salvo será perdido. Deseja realmente sair?", 
+                {
+                    onConfirm: onClickGotoIndex,
+                    onCancel: () => {}
+                }
+            );
+        }
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arkhave</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/imgs/logo.png">
+    <link rel="shortcut icon" href="assets/imgs/logo.png"><!--[ FALLBACK ]-->
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/imgs/logo.png">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/gamefailload.css">
+    <script src="js/global.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="arkvm/arkvm.js"></script>
+</head>
+<body class="bg-pattern">
+    
+    <script>LayoutMenuWriter();</script>
+
+    <div class="content fail-container">
+        <div class="window-ark fail-window">
+            <div class="title-ark">Falha ao carregar</div>
+            <div class="content">
+                <div class="display-text">
+                    O registro desta campanha não pôde ser aberto. Retorne ao menu principal e tente novamente.
+                </div>
+                <div class="controls">
+                    <div class="btn-ark btn-ark-content-center" onclick="onClickGotoIndex()">Voltar ao menu principal</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

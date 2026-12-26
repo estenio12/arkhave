@@ -1,0 +1,13 @@
+# Arkhave VM — Programa de teste
+
+prg "teste de \"título\" grande e com vários espaços"
+def "Para entrar, precisa ser maior de 18 anos!"
+def "Quanto anos tem?"
+def "Vc ainda não pode entrar."
+def "Vc pode entrar!"
+jmp start
+
+[start]
+prt 0
+inp
+halt

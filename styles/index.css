@@ -1,0 +1,106 @@
+.history-list
+{
+    width: 75%;
+    height: calc(100vh - calc(var(--nav-height) + 20px));
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    color: #f2f2f2;
+    gap: 30px;
+    overflow: hidden;
+    overflow-y: auto;
+    justify-content: center;
+    
+
+    .hist-list-item
+    {
+        display: flex;
+        flex-direction: column;
+        width: 275px;
+        height: 450px;
+        background-color: #4e4e4e3b;
+        border: 1px solid #e4c07c17;
+        border-radius: 5px;
+        padding: 10px;
+
+        .type
+        {
+            width: 100%;
+            padding: 10px;
+            background-color: #e9957331;
+            margin-top: 5px;
+            border-radius: 5px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .thumb
+        {
+            flex-grow: 1;
+            border: 1px solid #88888836;
+            border-bottom-left-radius: 5px;
+            border-bottom-right-radius: 5px;
+            background-size: cover;
+            border-top: none;
+        }
+
+        .btn-list-item
+        {
+            font-size: 16px;
+        }
+
+        .controls
+        {
+            display: flex;
+            flex-direction: column;
+            display: flex;
+            gap: 5px;
+            margin-top: 10px;
+        }
+    }
+}
+
+.info-viewer-window
+{
+    width: 40%;
+    height: fit-content;
+    
+    .content
+    {
+        height: fit-content;
+        display: flex;
+        flex-direction: column;
+        padding: 10px;
+        gap: 10px;
+
+        .row
+        {
+            display: flex;
+            border-bottom: 1px solid #2c2c2c;
+            padding-bottom: 5px;
+
+            .label
+            {
+                width: 30%;
+                color: #d8b8f5;
+            }
+
+            .value
+            {
+                width: 70%;
+            }
+
+            .value-max-height
+            {
+                max-height: 250px;
+                overflow: hidden;
+                overflow-y: auto;
+            }
+        }
+
+        .control
+        {
+            margin-top: 20px;
+        }
+    }
+}
