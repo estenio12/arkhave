@@ -17,7 +17,6 @@
 <idx> := [0-9]* # numero | índice
 <oper> := eq | lteq | gteq | lt | gt | neq
 <bool> := 1 # true | 0 # false
-<loc> := @<ref> | $<idx>
 
 prg <id> # permite definir o nome do programa.
 halt # finaliza tudo 
